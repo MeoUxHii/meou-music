@@ -9,6 +9,6 @@
     "googleapis": "^171.4.0",
     "libsodium-wrappers": "^0.8.2",
     "opusscript": "^0.0.8",
-    "play-dl": "^1.9.7"  
+    "play-dl": "^1.9.7"
   }
 }
