@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeoU Music Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>🎛️ MeoU Dashboard</h1>
+            <div id="connection-status" class="badge disconnected">● Đang tìm Bot...</div>
+        </header>
+
+        <main>
+            <!-- Cột Trái: Thông tin Player -->
+            <section class="panel left-panel">
+                <h2>🎧 Đang phát</h2>
+                
+                <div id="player-card" class="card empty">
+                    <div class="disc-animation" style="animation:none">💤</div>
+                    <div class="info">
+                        <h3>Bot đang ngủ</h3>
+                        <p>Chưa kết nối voice channel</p>
+                    </div>
+                </div>
+
+                <div class="queue-section">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                        <span style="font-weight:600; font-size:0.9rem;">Tiếp theo:</span>
+                        <span style="font-size:0.8rem; color:#888;">(Hàng chờ)</span>
+                    </div>
+                    <div id="queue-list" class="queue-section">
+                        <!-- Queue items render here -->
+                        <div class="queue-item" style="font-style:italic; opacity:0.5;">Trống</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cột Phải: Thư viện nhạc (Rộng hơn) -->
+            <section class="panel right-panel">
+                <div class="library-header">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <h2 style="margin:0; border:none;">📂 Kho nhạc</h2>
+                        <!-- Nút Refresh mới -->
+                        <button onclick="refreshLibrary()" id="btn-refresh" title="Cập nhật nhạc mới" style="
+                            background:transparent; border:1px solid #555; color:white; 
+                            width:30px; height:30px; border-radius:50%; cursor:pointer;">
+                            ↻
+                        </button>
+                    </div>
+                    <input type="text" id="search-box" placeholder="🔍 Tìm kiếm..." onkeyup="filterLibrary()">
+                    </div>
+                
+                <div id="library-list" class="library-grid">
+                    <div class="loading" style="padding:20px; text-align:center;">Đang tải danh sách nhạc...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
