@@ -26,7 +26,7 @@ require('dotenv').config();
 
 // --- 1. CẤU HÌNH SERVER & GOOGLE DRIVE ---
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 process.env.FFMPEG_PATH = ffmpegPath;
 
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
